@@ -47,9 +47,9 @@
         <th>Played</th>
       </tr></thead>
       <tbody>{% for item in response['matches'] %}<tr onClick='window.location="{{ url_for('ScoreboardHtml', match_id=item['match_id']) }}"'>
-        <td class="col-md-6">{{ item['gametype'] }} / {{ item['map'] }}</td>
-        <td class="col-md-3">{{ item['result'] }}</td>
-        <td class="col-md-3" title="{{ item['datetime'] }}" data-timestamp="{{ item['timestamp'] }}">{{ item['datetime'] }}</td>
+        <td>{{ item['gametype'] }} / {{ item['map'] }}</td>
+        <td>{{ item['result'] }}</td>
+        <td title="{{ item['datetime'] }}" data-timestamp="{{ item['timestamp'] }}">{{ item['datetime'] }}</td>
       </tr>{% endfor %}</tbody>
     </table>
     <p><a href="{{ url_for('MatchesHtml', steam_id = steam_id) }}">View all matches</a></p>
@@ -64,9 +64,9 @@
         <th>Accuracy</th>
       </tr></thead>
       <tbody>{% for item in response['weapon_stats'] %}<tr>
-        <td class="col-md-6">{{ item['name'] }}</td>
-        <td class="col-md-3">{{ item['frags'] }}</td>
-        <td class="col-md-3">{{ item['acc'] }}</td>
+        <td>{{ item['name'] }}</td>
+        <td>{{ item['frags'] }}</td>
+        <td>{{ item['acc'] }}</td>
       </tr>{% endfor %}
       {% if response['weapon_stats'] | length == 0 %}
         <tr><td colspan="3">n/a</td></tr>
