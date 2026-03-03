@@ -37,9 +37,12 @@
   {% if not data['old'] or not data['new'] %}
   -
   {% else %}
-    {{ ( data['new'] - data['old'] ) | round(2) }}
+    {% set diff = ( data['new'] - data['old'] ) | round(2) %}
+    <span style="color: {% if diff > 0 %}var(--green-pos){% elif diff < 0 %}var(--red-neg){% else %}var(--text-muted){% endif %}">
+      {% if diff > 0 %}+{% endif %}{{ diff }}
+    </span>
     {% if data['old_d'] and data['new_d'] and data['new_d'] - data['old_d'] %}
-      &plusmn; {{ ( data['new_d'] - data['old_d'] ) | round(2) }}
+      <span style="color: var(--text-muted); font-size: 0.7em">&plusmn; {{ ( data['new_d'] - data['old_d'] ) | round(2) }}</span>
     {% endif %}
   {% endif %}
 {%- endmacro %}
@@ -54,15 +57,16 @@
     {% for m in medals_in_scoreboard_mid %}
     <th class="s s1" style="text-transform: capitalize">{{ m }}</th>
     {% endfor %}
-    <th class="s s1">Damage Dealt</th>
-    <th class="s s1">Damage Taken</th>
+    <th class="s s1">Dmg Dealt</th>
+    <th class="s s1">Dmg Taken</th>
     <th class="s s1">Time</th>
     {% for m in medals_in_scoreboard_right %}
     <th class="s s1" style="text-transform: capitalize">{{ m }}</th>
     {% endfor %}
-    <th class="s s1">Old rating</th>
-    <th class="s s1">New rating</th>
+    <th class="s s1">Old</th>
+    <th class="s s1">New</th>
     <th class="s s1">Diff</th>
+    <th class="s s1">Demo</th>
     {% for w in wa %}
     <th class="s sw" style="display: none"><div class="w-{{ w }}"></div></th>
     <th class="s sa" style="display: none"><div class="w-{{ w }}"></div></th>
@@ -89,6 +93,12 @@
     <td class="s s1">{{ rating( player['rating'], 'old' ) }}</td>
     <td class="s s1">{{ rating( player['rating'], 'new' ) }}</td>
     <td class="s s1">{{ rating_diff( player['rating'] ) }}</td>
+    <td class="s s1">
+      <a href="https://cdn.qllr.xyz/demos/{{ match_id }}/{{ player['steam_id'] }}.dm91"
+         class="btn-demo" title="Download Demo (.dm91)" download>
+        <i class="fa-solid fa-download"></i>
+      </a>
+    </td>
     {% for w in wa %}
     <td class="s sw" style="display: none">{{ wpn_frags( player, w ) }}</td>
     <td class="s sa" style="display: none">{{ wpn_acc  ( player, w ) }}</td>
@@ -107,23 +117,40 @@
 {%- endmacro %}
 {% block body %}
 <article>
-<h1 class="title">Match Information</h1>
+<h1 class="title"><i class="fa-solid fa-crosshairs" style="margin-right: 8px; opacity: 0.7"></i>Match Report</h1>
 
-<div class="row">
-  <div class="col-sm-4">
-    <h3>Match Detail</h3>
-    <ul>
-    <li>Played: <span title="{{ summary['datetime'] }}" data-timestamp="{{ summary['timestamp'] }}">{{ summary['datetime'] }}</span></li>
-    <li>Gametype: {{ summary['gt'] }}</li>
-    <li>Arena: {{ summary['map'] }}</li>
-    <li>Duration: {{ summary['duration'] }}</li>
-    <li>Rating diff: {{ summary['rating_diff'] }}</li>
-    <li>Scores: <span class="qc1">{{ summary['team1_score'] }}</span> : <span class="qc4">{{ summary['team2_score'] }}</span></li>
-    </ul>
+<div class="match-info-grid">
+  <div class="match-info-item">
+    <div class="match-info-label">Played</div>
+    <div class="match-info-value" title="{{ summary['datetime'] }}" data-timestamp="{{ summary['timestamp'] }}">{{ summary['datetime'] }}</div>
+  </div>
+  <div class="match-info-item">
+    <div class="match-info-label">Gametype</div>
+    <div class="match-info-value">{{ summary['gt'] }}</div>
+  </div>
+  <div class="match-info-item">
+    <div class="match-info-label">Arena</div>
+    <div class="match-info-value">{{ summary['map'] }}</div>
+  </div>
+  <div class="match-info-item">
+    <div class="match-info-label">Duration</div>
+    <div class="match-info-value">{{ summary['duration'] }}</div>
+  </div>
+  <div class="match-info-item">
+    <div class="match-info-label">Score</div>
+    <div class="match-info-value">
+      <span class="score-red">{{ summary['team1_score'] }}</span>
+      <span class="score-vs">:</span>
+      <span class="score-blue">{{ summary['team2_score'] }}</span>
+    </div>
+  </div>
+  <div class="match-info-item">
+    <div class="match-info-label">Rating Diff</div>
+    <div class="match-info-value">{{ summary['rating_diff'] }}</div>
   </div>
 </div>
 
-<div id="table_btns" class="row">
+<div id="table_btns">
   <a class="s1 active" onClick="toggle_table('s1', this)">Summary</a>
   <a class="sw" onClick="toggle_table('sw', this)">Frags</a>
   <a class="sw" onClick="toggle_table('sa', this)">Accuracy</a>
@@ -131,12 +158,14 @@
   <a class="sm" onClick="toggle_table('sdp', this)">Damage %</a>
 </div>
 
-<div class="row">
+<div>
 {{ team_scoreboard("1" if summary['team1_score'] > summary['team2_score'] else "2", team_stats['overall'], summary['gt_short'], weapons_available, medals_available) }}
 {{ team_scoreboard("2" if summary['team1_score'] > summary['team2_score'] else "1", team_stats['overall'], summary['gt_short'], weapons_available, medals_available) }}
 </div>
 
-<p><a href="https://qlstats.net/game/{{ match_id }}">View scoreboard in QLStats.net</a></p>
+<a class="qlstats-link" href="https://qlstats.net/game/{{ match_id }}" target="_blank">
+  <i class="fa-solid fa-arrow-up-right-from-square"></i> View on QLStats.net
+</a>
 </article>
 
 {% endblock %}
