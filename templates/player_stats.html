@@ -2,7 +2,7 @@
 {% from "helpers.html" import rating with context %}
 {% block body %}
 <article>
-<h1 class="title">Player Information</h1>
+<h1 class="title"><i class="fa-solid fa-user" style="margin-right: 8px; opacity: 0.7"></i>Player Profile</h1>
 <h2>{{ response['name'] | ql_nickname | safe }}</h2>
 
 <div class="row">
@@ -10,30 +10,31 @@
     <h3>Ratings</h3>
     <ul>
     {% for item in response['ratings'] %}
-      <li>{{ item['gametype'] }}:
-        <a href="{{ url_for('RatingsHtml', gametype = item['gametype_short']) }}">{{ rating(item, 'rating') }}</a>
-        (<a href="{{ url_for('MatchesHtml', steam_id = steam_id, gametype = item['gametype_short']) }}">{{ item['n'] }} rated matches</a>)
+      <li>
+        <span style="color: var(--text-muted); font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em;">{{ item['gametype'] }}</span><br>
+        <a href="{{ url_for('RatingsHtml', gametype = item['gametype_short']) }}" style="font-family: var(--font-mono);">{{ rating(item, 'rating') }}</a>
+        &nbsp;<a href="{{ url_for('MatchesHtml', steam_id = steam_id, gametype = item['gametype_short']) }}" style="color: var(--text-muted); font-size: 0.72rem;">{{ item['n'] }} matches</a>
       </li>
     {% endfor %}
     {% if response['ratings'] | length == 0 %}
-      <li>No ratings info available</li>
+      <li style="color: var(--text-muted)">No ratings info available</li>
     {% endif %}
     </ul>
+
     <h3>Favorites</h3>
     <ul>
-    <li>Arena: {{ response['fav']['map'] }}</li>
-    <li>Gametype: {{ response['fav']['gt'] }}</li>
-    <li>Weapon: {{ response['fav']['wpn'] }}</li>
+      <li><span style="color: var(--text-muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em;">Arena</span><br><span style="font-family: var(--font-mono);">{{ response['fav']['map'] }}</span></li>
+      <li><span style="color: var(--text-muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em;">Gametype</span><br><span style="font-family: var(--font-mono);">{{ response['fav']['gt'] }}</span></li>
+      <li><span style="color: var(--text-muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em;">Weapon</span><br><span style="font-family: var(--font-mono);">{{ response['fav']['wpn'] }}</span></li>
     </ul>
-    <h3>Best matches</h3>
+
+    <h3>Best Matches</h3>
     <ul>
     {% for item in response['ratings'] %}
-      <li>
-        <a href="{{ url_for('BestMatchesHtml', steam_id = steam_id, gametype = item['gametype_short']) }}">{{ item['gametype'] }}</a>
-      </li>
+      <li><a href="{{ url_for('BestMatchesHtml', steam_id = steam_id, gametype = item['gametype_short']) }}">{{ item['gametype'] }}</a></li>
     {% endfor %}
     {% if response['ratings'] | length == 0 %}
-      <li>Not available</li>
+      <li style="color: var(--text-muted)">Not available</li>
     {% endif %}
     </ul>
   </div>
@@ -43,16 +44,31 @@
     <table id="player-matches-table" class="table table-hover table-borderless">
       <thead><tr>
         <th>Gametype / Arena</th>
-        <th>Finish</th>
+        <th>Result</th>
         <th>Played</th>
       </tr></thead>
       <tbody>{% for item in response['matches'] %}<tr onClick='window.location="{{ url_for('ScoreboardHtml', match_id=item['match_id']) }}"'>
-        <td class="col-md-6">{{ item['gametype'] }} / {{ item['map'] }}</td>
-        <td class="col-md-3">{{ item['result'] }}</td>
-        <td class="col-md-3" title="{{ item['datetime'] }}" data-timestamp="{{ item['timestamp'] }}">{{ item['datetime'] }}</td>
+        <td>
+          <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--accent)">{{ item['gametype'] }}</span>
+          <span style="color: var(--text-muted)"> / </span>
+          <span style="font-family: var(--font-mono); font-size: 0.75rem;">{{ item['map'] }}</span>
+        </td>
+        <td>
+          {% set r = item['result'] | lower %}
+          {% if 'win' in r %}
+            <span class="result-badge win">WIN</span>
+          {% elif 'loss' in r or 'lose' in r %}
+            <span class="result-badge loss">LOSS</span>
+          {% elif 'draw' in r or 'tie' in r %}
+            <span class="result-badge draw">DRAW</span>
+          {% else %}
+            <span style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--text-muted)">{{ item['result'] }}</span>
+          {% endif %}
+        </td>
+        <td title="{{ item['datetime'] }}" data-timestamp="{{ item['timestamp'] }}" style="color: var(--text-muted); font-size: 0.75rem; font-family: var(--font-mono);">{{ item['datetime'] }}</td>
       </tr>{% endfor %}</tbody>
     </table>
-    <p><a href="{{ url_for('MatchesHtml', steam_id = steam_id) }}">View all matches</a></p>
+    <p><a href="{{ url_for('MatchesHtml', steam_id = steam_id) }}" style="font-size: 0.78rem;">View all matches <i class="fa-solid fa-arrow-right" style="font-size: 0.65rem;"></i></a></p>
   </div>
 
   <div id="weapon-stats-table-wrapper" class="col-sm-4">
@@ -64,18 +80,31 @@
         <th>Accuracy</th>
       </tr></thead>
       <tbody>{% for item in response['weapon_stats'] %}<tr>
-        <td class="col-md-6">{{ item['name'] }}</td>
-        <td class="col-md-3">{{ item['frags'] }}</td>
-        <td class="col-md-3">{{ item['acc'] }}</td>
+        <td style="font-family: var(--font-mono); font-size: 0.78rem;">{{ item['name'] }}</td>
+        <td style="font-family: var(--font-mono); font-size: 0.78rem; text-align: center;">{{ item['frags'] }}</td>
+        <td>
+          {% if item['acc'] and item['acc'] != '-' %}
+            <div class="acc-bar-wrap">
+              <span style="font-family: var(--font-mono); font-size: 0.75rem; min-width: 36px; color: var(--text-muted)">{{ item['acc'] }}</span>
+              <div class="acc-bar-track">
+                <div class="acc-bar-fill" style="width: {{ item['acc'] | replace('%','') }}%"></div>
+              </div>
+            </div>
+          {% else %}
+            <span style="color: var(--text-muted); font-family: var(--font-mono); font-size: 0.75rem;">{{ item['acc'] }}</span>
+          {% endif %}
+        </td>
       </tr>{% endfor %}
       {% if response['weapon_stats'] | length == 0 %}
-        <tr><td colspan="3">n/a</td></tr>
+        <tr><td colspan="3" style="color: var(--text-muted); font-size: 0.78rem;">n/a</td></tr>
       {% endif %}
       </tbody>
     </table>
   </div>
 </div>
 
-<p><a href="https://qlstats.net/player/{{ steam_id }}">View player page in QLStats.net</a></p>
+<a class="qlstats-link" href="https://qlstats.net/player/{{ steam_id }}" target="_blank">
+  <i class="fa-solid fa-arrow-up-right-from-square"></i> View on QLStats.net
+</a>
 </article>
 {% endblock %}

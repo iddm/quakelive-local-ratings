@@ -1,0 +1,666 @@
+/* ============================================================
+   QLLR — Modern Strict Dark Theme
+   Quake Live Local Ratings | Tactical / Military Aesthetic
+   ============================================================ */
+
+/* ── Variables ─────────────────────────────────────────────── */
+:root {
+  --bg-body:        #08090d;
+  --bg-card:        #0e1018;
+  --bg-nav:         #060709;
+  --bg-table-head:  #0a0c14;
+  --bg-table-row:   #0c0d16;
+  --bg-table-row-alt: #0f1020;
+  --bg-hover:       #151728;
+  --accent:         #00d4ff;
+  --accent-dim:     #007fa0;
+  --accent-glow:    rgba(0, 212, 255, 0.12);
+  --text-primary:   #d8e2f0;
+  --text-muted:     #5a6a7e;
+  --text-header:    #8ab4c8;
+  --red-team:       #200808;
+  --red-team-hov:   #2d0a0a;
+  --blue-team:      #060818;
+  --blue-team-hov:  #090b22;
+  --border:         #1a1e30;
+  --border-accent:  #1e3a4a;
+  --green-pos:      #22c55e;
+  --red-neg:        #ef4444;
+  --yellow:         #facc15;
+  --gold:           #f59e0b;
+  --silver:         #94a3b8;
+  --bronze:         #cd7c3a;
+  --radius:         2px;
+  --font-ui:        'Inter', system-ui, sans-serif;
+  --font-mono:      'JetBrains Mono', 'Fira Mono', monospace;
+}
+
+/* ── Reset & Base ───────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 14px;
+}
+
+body {
+  background-color: var(--bg-body);
+  background-image:
+    linear-gradient(180deg, #0b0d1a 0%, #08090d 100%);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  min-height: 100vh;
+  margin: 0;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+a:hover {
+  color: #fff;
+  text-decoration: none;
+}
+
+/* ── Layout ─────────────────────────────────────────────────── */
+#content {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 24px 16px 60px;
+}
+
+/* ── Navbar ─────────────────────────────────────────────────── */
+.navbar {
+  background-color: var(--bg-nav) !important;
+  border-bottom: 1px solid var(--border);
+  padding: 0 20px;
+  min-height: 52px;
+}
+
+.navbar-brand {
+  color: var(--accent) !important;
+  font-family: var(--font-mono);
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 12px 0;
+}
+
+.navbar-brand:hover {
+  color: #fff !important;
+}
+
+.navbar-nav .nav-link {
+  color: var(--text-muted) !important;
+  font-family: var(--font-ui);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 16px 14px !important;
+  transition: color 0.15s ease;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link:focus {
+  color: var(--accent) !important;
+}
+
+.navbar-toggler {
+  border-color: var(--border);
+  padding: 4px 8px;
+}
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%280, 212, 255, 0.85%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* Dropdown */
+.dropdown-menu {
+  background-color: #0a0c16;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 4px 0;
+  min-width: 160px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+}
+
+.dropdown-item {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  padding: 7px 16px;
+  transition: background 0.12s, color 0.12s;
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+  background-color: var(--accent-glow);
+  color: var(--accent);
+}
+
+.dropdown-divider {
+  border-color: var(--border);
+  margin: 4px 0;
+}
+
+/* ── Cards & Articles ───────────────────────────────────────── */
+#summary-table-wrapper,
+article {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  color: var(--text-primary);
+}
+
+/* ── Section Titles ─────────────────────────────────────────── */
+.title {
+  color: var(--accent);
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-accent);
+}
+
+h1, h2, h3 {
+  color: var(--text-header);
+  font-family: var(--font-mono);
+  letter-spacing: 0.06em;
+}
+
+h1 { font-size: 1.1rem; }
+h2 { font-size: 1rem; margin-bottom: 6px; }
+h3 {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  margin-top: 20px;
+  margin-bottom: 8px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ── Tables ─────────────────────────────────────────────────── */
+table {
+  color: var(--text-primary);
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th {
+  background-color: var(--bg-table-head);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 9px 12px;
+  border-bottom: 2px solid var(--border-accent);
+  white-space: nowrap;
+}
+
+td {
+  background-color: var(--bg-table-row);
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.82rem;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+tbody tr:nth-child(even) td {
+  background-color: var(--bg-table-row-alt);
+}
+
+tbody tr:hover td {
+  background-color: var(--bg-hover);
+}
+
+.table-borderless tbody tr td,
+.table-borderless tbody tr th,
+.table-borderless thead tr th {
+  border-top: none;
+}
+
+/* Numeric cells use monospace */
+td.s {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-align: center;
+}
+
+th.s {
+  text-align: center;
+}
+
+/* ── Summary table (match list, ratings) ─────────────────────── */
+#summary-table-wrapper {
+  margin: 0 auto;
+  max-width: 900px;
+}
+
+#summary-table-wrapper td {
+  vertical-align: middle;
+}
+
+#summary-table-wrapper p {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+/* ── Scoreboard Team Rows ────────────────────────────────────── */
+.scoreboard tr.red td {
+  background-color: var(--red-team);
+  border-bottom: 1px solid #2c0a0a;
+}
+
+.scoreboard tr.red:hover td {
+  background-color: var(--red-team-hov);
+}
+
+.scoreboard tr.blue td {
+  background-color: var(--blue-team);
+  border-bottom: 1px solid #0a0c2a;
+}
+
+.scoreboard tr.blue:hover td {
+  background-color: var(--blue-team-hov);
+}
+
+/* ── Scoreboard Info Card ────────────────────────────────────── */
+.match-info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1px;
+  background-color: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.match-info-item {
+  background-color: var(--bg-card);
+  padding: 12px 16px;
+}
+
+.match-info-label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.match-info-value {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+/* ── Scoreboard Toggle Buttons ───────────────────────────────── */
+#table_btns {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 16px;
+  padding: 0;
+}
+
+#table_btns a {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background-color: var(--bg-table-head);
+  border: 1px solid var(--border);
+  padding: 6px 14px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  text-decoration: none;
+}
+
+#table_btns a:hover {
+  color: var(--accent);
+  border-color: var(--border-accent);
+  background-color: var(--bg-hover);
+}
+
+#table_btns a.active {
+  color: var(--accent);
+  background-color: var(--accent-glow);
+  border-color: var(--accent-dim);
+  text-decoration: none;
+}
+
+/* ── Demo Download Button ────────────────────────────────────── */
+.btn-demo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  background-color: transparent;
+  border: 1px solid var(--border-accent);
+  border-radius: var(--radius);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+  text-decoration: none;
+}
+
+.btn-demo:hover {
+  background-color: var(--accent-glow);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ── General Buttons ─────────────────────────────────────────── */
+.btn-primary,
+.btn {
+  background-color: transparent;
+  border: 1px solid var(--border-accent);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  padding: 4px 10px;
+  border-radius: var(--radius);
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.btn-primary:hover,
+.btn:hover {
+  background-color: var(--accent-glow);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.btn-xs {
+  padding: 3px 8px;
+  font-size: 0.65rem;
+}
+
+.btn-outline-info {
+  border-color: var(--accent-dim);
+  color: var(--accent);
+  background: transparent;
+}
+
+.btn-outline-info:hover {
+  background-color: var(--accent-glow);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* ── Player Nick Cell ────────────────────────────────────────── */
+.player-nick {
+  border-width: 0;
+  min-width: 140px;
+}
+
+.player-nick a {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+
+/* ── Player Stats Page ───────────────────────────────────────── */
+#player-matches-table tbody tr {
+  cursor: pointer;
+}
+
+#player-matches-table,
+#weapon-stats-table {
+  width: 100%;
+}
+
+#player-matches-table td,
+#player-matches-table th,
+#weapon-stats-table td,
+#weapon-stats-table th {
+  padding: 8px 12px;
+  font-size: 0.78rem;
+}
+
+/* Result badges */
+.result-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 2px 7px;
+  border-radius: 1px;
+}
+
+.result-badge.win  { background-color: rgba(34,197,94,0.15); color: var(--green-pos); border: 1px solid rgba(34,197,94,0.3); }
+.result-badge.loss { background-color: rgba(239,68,68,0.12); color: var(--red-neg);  border: 1px solid rgba(239,68,68,0.3); }
+.result-badge.draw { background-color: rgba(250,204,21,0.1); color: var(--yellow);   border: 1px solid rgba(250,204,21,0.3); }
+
+/* ── Weapon Accuracy Bar ─────────────────────────────────────── */
+.acc-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.acc-bar-track {
+  flex: 1;
+  height: 4px;
+  background-color: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.acc-bar-fill {
+  height: 100%;
+  background-color: var(--accent);
+  border-radius: 2px;
+}
+
+/* ── Ratings Page — Rank indicators ──────────────────────────── */
+.rank-gold   { color: var(--gold);   font-family: var(--font-mono); font-weight: 700; }
+.rank-silver { color: var(--silver); font-family: var(--font-mono); font-weight: 700; }
+.rank-bronze { color: var(--bronze); font-family: var(--font-mono); font-weight: 700; }
+.rank-num    { color: var(--text-muted); font-family: var(--font-mono); }
+
+/* ── Pagination ──────────────────────────────────────────────── */
+.pagination {
+  display: flex;
+  gap: 2px;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  background: transparent;
+}
+
+.page-item .page-link {
+  background-color: var(--bg-table-head);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 5px 10px;
+  transition: background 0.15s, color 0.15s;
+  border-radius: var(--radius);
+}
+
+.page-item .page-link:hover {
+  background-color: var(--bg-hover);
+  color: var(--accent);
+  border-color: var(--border-accent);
+}
+
+.page-item.active .page-link {
+  background-color: var(--accent-glow);
+  border-color: var(--accent-dim);
+  color: var(--accent);
+}
+
+/* Legacy span.pagination (fallback) */
+span.pagination {
+  display: inline-flex;
+  gap: 4px;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+span.pagination a {
+  background-color: var(--bg-table-head);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  padding: 3px 8px;
+  border-radius: var(--radius);
+  transition: all 0.15s;
+}
+
+span.pagination a:hover {
+  color: var(--accent);
+  border-color: var(--border-accent);
+}
+
+/* ── Match Scores (colored) ──────────────────────────────────── */
+.score-red  { color: #ff4444; font-family: var(--font-mono); font-weight: 700; }
+.score-blue { color: #4488ff; font-family: var(--font-mono); font-weight: 700; }
+.score-vs   { color: var(--text-muted); font-family: var(--font-mono); margin: 0 4px; }
+
+/* ── QLStats Links ───────────────────────────────────────────── */
+.qlstats-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 12px;
+}
+
+.qlstats-link:hover {
+  color: var(--accent);
+}
+
+/* ── About Page ──────────────────────────────────────────────── */
+article.about-article {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ── Misc Helpers ────────────────────────────────────────────── */
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 16px;
+}
+
+ul li {
+  padding: 4px 0;
+  font-size: 0.82rem;
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--border);
+}
+
+ul li:last-child {
+  border-bottom: none;
+}
+
+ul li strong,
+ul li a {
+  font-family: var(--font-mono);
+}
+
+/* Row / col bootstrap helpers still work */
+.row { margin: 0 -12px; }
+.row > [class*="col-"] { padding: 0 12px; }
+
+/* ── Quake Color Code Classes (unchanged) ────────────────────── */
+.qc0 { color: rgb(128, 128, 128); }
+.qc1 { color: rgb(255,  80,  80); }
+.qc2 { color: rgb( 80, 220,  80); }
+.qc3 { color: rgb(255, 220,  60); }
+.qc4 { color: rgb( 80, 120, 255); }
+.qc5 { color: rgb( 80, 220, 255); }
+.qc6 { color: rgb(200,  80, 255); }
+.qc7 { color: rgb(204, 204, 204); }
+
+/* ── Weapon Icon Sprites ─────────────────────────────────────── */
+.w-bfg, .w-cg, .w-ng, .w-pm, .w-gh,
+.w-gl, .w-gt, .w-hmg, .w-lg, .w-mg, .w-pg, .w-rg, .w-rl, .w-sg
+{ background: url('/static/images/wpns21.png') no-repeat; overflow: hidden; text-indent: -9999px; text-align: left; display: inline-block; }
+
+.w-bfg { background-position:   -0px -0px; width: 21px; height: 21px; }
+.w-cg  { background-position: -21px -0px; width: 21px; height: 21px; }
+.w-gh  { background-position: -42px -0px; width: 21px; height: 21px; }
+.w-gl  { background-position: -63px -0px; width: 21px; height: 21px; }
+.w-gt  { background-position: -84px -0px; width: 21px; height: 21px; }
+.w-hmg { background-position:-105px -0px; width: 21px; height: 21px; }
+.w-lg  { background-position:-126px -0px; width: 21px; height: 21px; }
+.w-mg  { background-position:-147px -0px; width: 21px; height: 21px; }
+.w-ng  { background-position:-168px -0px; width: 21px; height: 21px; }
+.w-pg  { background-position:-189px -0px; width: 21px; height: 21px; }
+.w-pm  { background-position:-210px -0px; width: 21px; height: 21px; }
+.w-rg  { background-position:-231px -0px; width: 21px; height: 21px; }
+.w-rl  { background-position:-252px -0px; width: 21px; height: 21px; }
+.w-sg  { background-position:-273px -0px; width: 21px; height: 21px; }
+
+/* ── Medal Icon Sprites ──────────────────────────────────────── */
+.m-accuracy, .m-assists, .m-captures, .m-combokill, .m-defends,
+.m-excellent, .m-firstfrag, .m-headshot, .m-humiliation, .m-impressive,
+.m-midair, .m-perfect, .m-perforated, .m-quadgod, .m-rampage, .m-revenge
+{ background: url('/static/images/medals.png') no-repeat; overflow: hidden; text-indent: -9999px; text-align: left; display: inline-block; }
+
+.m-accuracy   { background-position:  -0px  -0px; width: 21px; height: 21px; }
+.m-assists    { background-position: -21px  -0px; width: 21px; height: 21px; }
+.m-captures   { background-position: -42px  -0px; width: 21px; height: 21px; }
+.m-combokill  { background-position: -63px  -0px; width: 21px; height: 21px; }
+.m-defends    { background-position:  -0px -21px; width: 21px; height: 21px; }
+.m-excellent  { background-position: -21px -21px; width: 21px; height: 21px; }
+.m-firstfrag  { background-position: -42px -21px; width: 21px; height: 21px; }
+.m-headshot   { background-position: -63px -21px; width: 21px; height: 21px; }
+.m-humiliation{ background-position:  -0px -42px; width: 21px; height: 21px; }
+.m-impressive { background-position: -21px -42px; width: 21px; height: 21px; }
+.m-midair     { background-position: -42px -42px; width: 21px; height: 21px; }
+.m-perfect    { background-position: -63px -42px; width: 21px; height: 21px; }
+.m-perforated { background-position:  -0px -63px; width: 21px; height: 21px; }
+.m-quadgod    { background-position: -21px -63px; width: 21px; height: 21px; }
+.m-rampage    { background-position: -42px -63px; width: 21px; height: 21px; }
+.m-revenge    { background-position: -63px -63px; width: 21px; height: 21px; }
+
+/* ── Weapon Damage Bars ──────────────────────────────────────── */
+.w-bar-gt  { background-color: #00d9ff; }
+.w-bar-mg  { background-color: #ff0; }
+.w-bar-sg  { background-color: #ff7e00; }
+.w-bar-gl  { background-color: #00910a; }
+.w-bar-rl  { background-color: #f00; }
+.w-bar-lg  { background-color: #ffffb2; }
+.w-bar-rg  { background-color: #00b11d; }
+.w-bar-pg  { background-color: #c600ff; }
+.w-bar-bfg { background-color: #005aff; }
+.w-bar-pm  { background-color: #fc1c8a; }
+.w-bar-cg  { background-color: #b9b9b9; }
+.w-bar-ng  { background-color: #00ffb5; }
+.w-bar-hmg { background-color: #cfa700; }
+.w-bar-gh  { background-color: #5bb0de; }
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 767px) {
+  #content { padding: 12px 8px 40px; }
+  #summary-table-wrapper, article { padding: 14px; }
+  th, td { padding: 6px 8px; }
+}

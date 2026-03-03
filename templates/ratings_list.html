@@ -3,34 +3,48 @@
 <div id="summary-table-wrapper">
   <div style="overflow-x: auto"><table id="summary-table" class="table table-borderless">
     <thead><tr>
-      <th class="col-xs-1">Rank</th>
-      <th class="col-xs-3">Nickname</th>
-      <th class="col-xs-1">Rating</th>
-      <th class="col-xs-1">Match Count</th>
-      <th class="col-xs-1">Win Ratio</th>
+      <th>Rank</th>
+      <th>Nickname</th>
+      <th>Rating</th>
+      <th>Matches</th>
+      <th>Win Ratio</th>
     </tr></thead>
     <tbody>{% for item in response %}<tr>
-      <td class="col-xs-1">{{ item['rank'] }}</td>
-      <td class="col-xs-3">
+      <td>
+        {% if item['rank'] == 1 %}
+          <span class="rank-gold"><i class="fa-solid fa-trophy" style="margin-right: 4px; font-size: 0.8rem;"></i>1</span>
+        {% elif item['rank'] == 2 %}
+          <span class="rank-silver"><i class="fa-solid fa-medal" style="margin-right: 4px; font-size: 0.8rem;"></i>2</span>
+        {% elif item['rank'] == 3 %}
+          <span class="rank-bronze"><i class="fa-solid fa-medal" style="margin-right: 4px; font-size: 0.8rem;"></i>3</span>
+        {% else %}
+          <span class="rank-num">{{ item['rank'] }}</span>
+        {% endif %}
+      </td>
+      <td>
         <a href="{{ url_for('PlayerHtml', steam_id=item['_id']) }}">
           {{ item['name'] | ql_nickname | safe }}
         </a>
       </td>
-      <td class="col-xs-1">{{ item['rating'] }}{% if item['rd'] != 0 %}
-         &plusmn; {{ item['rd'] }}
+      <td style="font-family: var(--font-mono);">{{ item['rating'] }}{% if item['rd'] != 0 %}
+         <span style="color: var(--text-muted); font-size: 0.75em">&plusmn; {{ item['rd'] }}</span>
       {% else %}
         {{ "" }}
       {% endif %}</td>
-      <td class="col-xs-1">{{ item['n'] }}</td>
-      <td class="col-xs-1">{{ item['win_ratio'] }}</td>
+      <td style="font-family: var(--font-mono); color: var(--text-muted);">{{ item['n'] }}</td>
+      <td style="font-family: var(--font-mono);">{{ item['win_ratio'] }}</td>
     </tr>{% endfor %}</tbody>
   </table></div>
   {% include "paginator.html" %}
   <br>
   <span>{% if show_inactive %}
-    <a href="{{ url_for(request.endpoint.__name__, gametype = gametype, page = current_page) }}">Hide inactive players</a>
+    <a href="{{ url_for(request.endpoint.__name__, gametype = gametype, page = current_page) }}" style="font-size: 0.78rem; color: var(--text-muted)">
+      <i class="fa-solid fa-eye-slash" style="margin-right: 4px;"></i>Hide inactive players
+    </a>
   {% else %}
-    <a href="{{ url_for(request.endpoint.__name__, gametype = gametype, page = current_page) }}?show_inactive=yes">Show inactive players</a>
+    <a href="{{ url_for(request.endpoint.__name__, gametype = gametype, page = current_page) }}?show_inactive=yes" style="font-size: 0.78rem; color: var(--text-muted)">
+      <i class="fa-solid fa-eye" style="margin-right: 4px;"></i>Show inactive players
+    </a>
   {% endif %}
   </span>
 </div>
