@@ -198,6 +198,19 @@ table {
   width: 100%;
 }
 
+/* Override Bootstrap 5 table CSS variables so its inset box-shadow
+   accent doesn't blow white rows onto a dark theme */
+.table {
+  --bs-table-color:         var(--text-primary);
+  --bs-table-bg:            var(--bg-table-row);
+  --bs-table-border-color:  var(--border);
+  --bs-table-striped-color: var(--text-primary);
+  --bs-table-striped-bg:    var(--bg-table-row-alt);
+  --bs-table-hover-color:   var(--text-primary);
+  --bs-table-hover-bg:      var(--bg-hover);
+  --bs-table-accent-bg:     transparent;
+}
+
 th {
   background-color: var(--bg-table-head);
   color: var(--text-muted);
